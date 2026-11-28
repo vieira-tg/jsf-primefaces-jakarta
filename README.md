@@ -505,12 +505,13 @@ só orquestra ações e mensagens.
 Os testes com Testcontainers são ignorados automaticamente quando Docker não está
 disponível (via `Assumptions`), mas o fluxo completo do CI sempre roda com Docker.
 
-> **Estado da validação local (novembro/2026):** os 37 testes de unidade e de
-> repositório/serviço com Testcontainers passaram. O teste de fumaça está implementado,
-> porém o Docker Desktop desta máquina apresentou erro 500/503 do engine durante a
-> execução; ele deve ser rodado manualmente (`./mvnw verify`) ou no CI, onde o Docker é
-> estável. O restante do fluxo (Compose, seed, CRUD e filtros) foi validado manualmente
-> no navegador antes do ajuste final de colunas da tabela.
+> **Estado da validação (novembro/2026):** os 37 testes de unidade e de
+> repositório/serviço com Testcontainers passaram localmente. O teste de fumaça também
+> passou no CI do GitHub, dentro do job `Build, testes e fumaça`, junto com o build da
+> imagem Docker. O Docker Desktop desta máquina apresentou erro 500/503 do engine em uma
+> execução local, então a repetição de `./mvnw verify` localmente fica como validação
+> opcional. O restante do fluxo (Compose, seed, CRUD, filtros e paginação) foi validado
+> manualmente no navegador antes do ajuste final de colunas da tabela.
 
 ### CI
 
@@ -615,12 +616,11 @@ use `escape="false"` com dados de usuário.
 - [x] CRUD com diálogo, confirmação, growl/messages, Bean Validation,
   converter/validator de CPF/CNPJ, máscara e AJAX parcial (validado no navegador).
 - [x] 37 testes de unidade e de repositório/serviço com Testcontainers passando.
-- [ ] `./mvnw verify` completo com o teste de fumaça; o Docker Desktop local ficou
-  instável (erro 500/503 do engine), então a execução final fica para a validação
-  manual ou para o CI.
+- [x] `./mvnw verify` completo com o teste de fumaça no CI (job verde); a execução local
+  ficou opcional porque o Docker Desktop da máquina apresentou erro 500/503 do engine.
 - [x] Dockerfile multi-stage, Compose com healthchecks e CI configurado.
 - [x] README com resumo em inglês, Mermaid, escopos e "Lazy DataTable na prática".
-- [ ] Badge do CI verde após o primeiro push (o workflow está pronto).
+- [x] Badge do CI verde: jobs de build/testes/fumaça e de imagem Docker concluídos.
 - [x] LICENSE MIT, `.gitignore`, `.env.example` e placeholders em `docs/img`.
 
 ## Licença

@@ -2,11 +2,13 @@
 
 ## Etapa atual
 
-**Código, testes automatizados, infraestrutura e documentação concluídos.**
-A validação final com Docker (`docker compose up` após o último ajuste de UI e
-`./mvnw verify` com o teste de fumaça) ficou pendente porque o Docker Desktop desta
-máquina apresentou erros 500/503 do engine. O usuário informou que fará essa validação
-manualmente.
+**Concluído.** Código, testes, infraestrutura, CI e documentação entregues. O CI do
+GitHub passou nos dois jobs (`Build, testes e fumaça` e `Build da imagem Docker`),
+incluindo `./mvnw verify` com Testcontainers e o teste de fumaça com WildFly real.
+
+O Docker Desktop da máquina local apresentou erros 500/503 em uma execução isolada; a
+repetição local de `./mvnw verify` e do Compose fica como validação manual opcional.
+O usuário informou que fará os testes restantes manualmente.
 
 ## Checklist de etapas
 
@@ -23,15 +25,14 @@ manualmente.
   navegador (criar, filtrar, editar, excluir com confirmação).
 - [x] **Etapa 6 — acabamento:** layout responsivo, i18n, dashboard, páginas de erro,
   `ExceptionHandler` e `ViewExpiredException`.
-- [x] **Etapa 7 — testes:** 37 testes de unidade/Testcontainers verdes; teste de fumaça
-  com WildFly + WAR + PostgreSQL implementado, pendente de execução local por
-  instabilidade do Docker Desktop (deve rodar no CI ou manualmente).
+- [x] **Etapa 7 — testes:** 37 testes de unidade/Testcontainers verdes; `SmokeIT` com
+  WildFly + WAR + PostgreSQL passou no CI.
 - [x] **Etapa 8 — infra:** Dockerfile multi-stage, `docker-compose.yml`,
-  `.env.example`, `.dockerignore` e GitHub Actions.
+  `.env.example`, `.dockerignore` e GitHub Actions. Build da imagem Docker verde no CI.
 - [x] **Etapa 9 — documentação:** README completo, Mermaid, quadro de escopos,
   "Lazy DataTable na prática", armadilhas, placeholders em `docs/img`, LICENSE MIT.
-- [ ] **Etapa 10 — validação final:** repetir `docker compose up --build` após o ajuste
-  final de colunas, rodar `./mvnw verify` em Docker saudável e confirmar CI verde.
+- [x] **Etapa 10 — validação:** CI verde nos dois jobs; push em `main` concluído.
+  Validação local do Compose/`verify` fica opcional por instabilidade do Docker Desktop.
 
 ## Decisões já tomadas
 
@@ -48,14 +49,13 @@ manualmente.
 - **Seed:** Java, `APP_SEED_ENABLED`, 5.000 clientes e 7.500 pedidos determinísticos.
 - **Domínio:** fictício; nomes/e-mails/documentos sintéticos.
 
-## O que ficou pendente (validação manual)
+## Pendências opcionais
 
-1. `docker compose up --build` após o ajuste final de colunas do `p:dataTable` de
-   clientes (a versão anterior subiu, criou o seed e foi testada no navegador).
-2. `./mvnw verify` completo em Docker saudável. Os 37 testes JUnit/Testcontainers já
-   passaram; falta o `SmokeIT` (WildFly + WAR + PostgreSQL) concluir.
-3. Primeiro push para o GitHub e confirmação do badge verde do workflow `ci.yml`.
-4. Opcional: substituir os placeholders SVG de `docs/img` por capturas PNG reais.
+1. Repetir `docker compose up --build` localmente em um Docker Desktop saudável e
+   confirmar o layout final da tabela de clientes.
+2. Repetir `./mvnw verify` localmente, se desejar; o mesmo comando já passou no CI.
+3. Substituir os placeholders SVG de `docs/img` por capturas PNG reais.
+4. Adicionar autenticação/autorização antes de qualquer uso em produção (fora do escopo).
 
 ## Comandos de validação
 
@@ -75,7 +75,7 @@ docker compose up --build
 ## Riscos e atenções
 
 - O Docker Desktop local apresentou instabilidade de engine (500/503) sob carga; o CI
-  com Docker do GitHub é o ambiente recomendado para o teste de fumaça.
+  com Docker do GitHub executou o teste de fumaça e o build da imagem com sucesso.
 - O pull da imagem do WildFly é grande (~700 MB); o primeiro `verify` pode demorar.
 - A configuração do datasource no container é feita por CLI offline no entrypoint.
 - A máscara dinâmica de CPF/CNPJ, o converter e o filtro customizado com
