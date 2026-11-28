@@ -524,6 +524,28 @@ O workflow `.github/workflows/ci.yml` tem dois jobs:
 
 O badge no topo acompanha o workflow `ci.yml`.
 
+### Roteiro de testes manuais
+
+O roteiro completo, com status caso a caso, passos, resultados esperados e lista de
+pendências por prioridade, está em [`docs/TESTES_MANUAIS.md`](docs/TESTES_MANUAIS.md).
+Ele cobre:
+
+- preparação do Compose, healthchecks, Flyway e seed;
+- dashboard, navegação e responsividade;
+- paginação, filtros, ordenação simples e multi-coluna;
+- CRUD, validação, CPF/CNPJ, duplicidade, cancelamentos e exclusão bloqueada;
+- consulta de pedidos, filtros e ordenação;
+- páginas 404/500, `ViewExpiredException`, i18n e configuração.
+
+Status resumido na última execução: dashboard, listagem, filtros por nome/tipo, criação,
+edição, exclusão, pedidos e CI já validados; validações de formulário, CNPJ, multi-sort,
+filtros de pedidos, páginas de erro e responsividade seguem pendentes. O CI executa o
+smoke test e o build da imagem com sucesso.
+
+**Docker indisponível nesta máquina:** a rodada atual serve apenas para registrar o
+roteiro e as pendências; não houve nova execução manual. O bloqueio está detalhado no
+documento de testes.
+
 ## Capturas de tela
 
 Os arquivos abaixo são placeholders em `docs/img`; substitua-os por capturas reais
@@ -544,6 +566,7 @@ depois de subir a aplicação. Instruções em [`docs/img/README.md`](docs/img/R
 ├── .github/workflows/ci.yml
 ├── .mvn/wrapper/
 ├── docs/img/                    # placeholders das capturas
+├── docs/TESTES_MANUAIS.md       # roteiro e status dos testes manuais
 ├── src/main/java/br/com/exemplo/crud/
 │   ├── config/                  # Flyway @Startup + seed
 │   ├── dto/                     # projeções e formulário

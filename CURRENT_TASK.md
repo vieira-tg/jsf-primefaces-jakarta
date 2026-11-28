@@ -10,6 +10,10 @@ O Docker Desktop da máquina local apresentou erros 500/503 em uma execução is
 repetição local de `./mvnw verify` e do Compose fica como validação manual opcional.
 O usuário informou que fará os testes restantes manualmente.
 
+**Nesta rodada, a solicitação é apenas documentar o que falta; não tentar subir o Docker
+nem executar testes.** O roteiro completo e as pendências estão em
+`docs/TESTES_MANUAIS.md`.
+
 ## Checklist de etapas
 
 - [x] **Etapa 1 — Passo Zero:** `AI_RULES.md`, `ARCHITECTURE.md`, `CONTEXT.md` e
@@ -51,11 +55,17 @@ O usuário informou que fará os testes restantes manualmente.
 
 ## Pendências opcionais
 
+O roteiro completo, com status, passos e prioridades, está em `docs/TESTES_MANUAIS.md`.
+Nesta rodada **não** houve execução manual: o Docker Desktop está indisponível e a
+solicitação atual é apenas registrar o que falta.
+
 1. Repetir `docker compose up --build` localmente em um Docker Desktop saudável e
    confirmar o layout final da tabela de clientes.
 2. Repetir `./mvnw verify` localmente, se desejar; o mesmo comando já passou no CI.
-3. Substituir os placeholders SVG de `docs/img` por capturas PNG reais.
-4. Adicionar autenticação/autorização antes de qualquer uso em produção (fora do escopo).
+3. Executar os casos manuais marcados como **PENDENTE** no roteiro (validações de
+   formulário, CNPJ, filtros de pedidos, multi-sort, páginas de erro e responsividade).
+4. Substituir os placeholders SVG de `docs/img` por capturas PNG reais.
+5. Adicionar autenticação/autorização antes de qualquer uso em produção (fora do escopo).
 
 ## Comandos de validação
 
