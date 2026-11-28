@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="primefaces">
+
+<h:head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title><ui:insert name="title">#{msg['app.titulo']}</ui:insert></title>
+    <h:outputStylesheet library="css" name="app.css"/>
+</h:head>
+
+<h:body>
+    <header class="app-header">
+        <div class="container header-inner">
+            <h:link outcome="/index.xhtml" styleClass="brand">
+                <span class="brand-mark">JP</span>
+                <span class="brand-text">
+                    <strong>#{msg['app.titulo']}</strong>
+                    <small>#{msg['app.subtitulo']}</small>
+                </span>
+            </h:link>
+
+            <nav class="nav" aria-label="Navegação principal">
+                <h:link outcome="/index.xhtml" styleClass="nav-link" value="#{msg['nav.inicio']}"/>
+                <h:link outcome="/clientes.xhtml" styleClass="nav-link" value="#{msg['nav.clientes']}"/>
+                <h:link outcome="/pedidos.xhtml" styleClass="nav-link" value="#{msg['nav.pedidos']}"/>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main">
+        <ui:insert name="content"/>
+    </main>
+
+    <footer class="app-footer">
+        <div class="container">
+            <span>#{msg['rodape']}</span>
+        </div>
+    </footer>
+</h:body>
+</html>

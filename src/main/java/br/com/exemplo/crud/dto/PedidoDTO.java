@@ -76,4 +76,12 @@ public class PedidoDTO implements Serializable {
         }
         return status.getChaveMensagem();
     }
+
+    public String getStatusCss() {
+        // Classe CSS auxiliar para colorir o status na tabela.
+        if (status == null) {
+            return "";
+        }
+        return status.name().toLowerCase(java.util.Locale.ROOT);
+    }
 }

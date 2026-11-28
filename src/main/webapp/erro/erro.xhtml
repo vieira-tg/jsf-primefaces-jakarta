@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="primefaces">
+
+<ui:composition template="/WEB-INF/templates/layout.xhtml">
+    <ui:define name="title">#{msg['erro.titulo']} · #{msg['app.titulo']}</ui:define>
+
+    <ui:define name="content">
+        <section class="error-page">
+            <span class="error-code">500</span>
+            <h1>#{msg['erro.titulo']}</h1>
+            <p>#{msg['erro.texto']}</p>
+            <h:link outcome="/index.xhtml" styleClass="btn btn-primary" value="#{msg['erro.voltar']}"/>
+        </section>
+    </ui:define>
+</ui:composition>
+</html>

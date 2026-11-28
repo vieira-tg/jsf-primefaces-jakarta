@@ -1,10 +1,52 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:h="jakarta.faces.html">
-<h:head>
-    <title>jsf-primefaces-jakarta</title>
-</h:head>
-<h:body>
-    <h:outputText value="Estrutura inicial do projeto."/>
-</h:body>
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="primefaces">
+
+<ui:composition template="/WEB-INF/templates/layout.xhtml">
+    <ui:define name="title">#{msg['app.titulo']}</ui:define>
+
+    <ui:define name="content">
+        <section class="hero">
+            <p class="eyebrow">Jakarta EE 10 · Java 21</p>
+            <h1>#{msg['dashboard.bemVindo']}</h1>
+            <p class="hero-text">#{msg['dashboard.texto']}</p>
+            <div class="hero-actions">
+                <h:link outcome="/clientes.xhtml" styleClass="btn btn-primary">
+                    <i class="pi pi-users"/> #{msg['dashboard.abrirClientes']}
+                </h:link>
+                <h:link outcome="/pedidos.xhtml" styleClass="btn btn-secondary">
+                    <i class="pi pi-shopping-cart"/> #{msg['dashboard.abrirPedidos']}
+                </h:link>
+            </div>
+        </section>
+
+        <section class="cards" aria-label="Totais">
+            <article class="card">
+                <span class="card-icon"><i class="pi pi-users"/></span>
+                <span class="card-label">#{msg['dashboard.clientes']}</span>
+                <strong class="card-value">#{dashboardBean.totalClientesFormatado}</strong>
+                <h:link outcome="/clientes.xhtml" styleClass="card-link" value="#{msg['dashboard.abrirClientes']}"/>
+            </article>
+            <article class="card">
+                <span class="card-icon"><i class="pi pi-shopping-cart"/></span>
+                <span class="card-label">#{msg['dashboard.pedidos']}</span>
+                <strong class="card-value">#{dashboardBean.totalPedidosFormatado}</strong>
+                <h:link outcome="/pedidos.xhtml" styleClass="card-link" value="#{msg['dashboard.abrirPedidos']}"/>
+            </article>
+        </section>
+
+        <p:panel header="#{msg['dashboard.lazyTitulo']}" styleClass="info-panel">
+            <p>#{msg['dashboard.lazyTexto']}</p>
+            <ul class="feature-list">
+                <li><i class="pi pi-check"/> LazyDataModel com count separado</li>
+                <li><i class="pi pi-check"/> Filtros e ordenação multi-coluna no PostgreSQL</li>
+                <li><i class="pi pi-check"/> DTO/projeção, sem N+1 e sem Open Session in View</li>
+                <li><i class="pi pi-check"/> Flyway na subida e seed de aproximadamente 5.000 clientes</li>
+            </ul>
+        </p:panel>
+    </ui:define>
+</ui:composition>
 </html>

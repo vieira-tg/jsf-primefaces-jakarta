@@ -153,12 +153,33 @@ public class ClienteRepository {
     }
 
     /**
+     * Conta clientes com os filtros informados, sem carregar a lista.
+     *
+     * @param filtro filtros de coluna
+     * @return total de clientes que atendem aos filtros
+     */
+    public long contar(FiltroCliente filtro) {
+        CriteriaBuilder cb = em.getCriteriaBuilder();
+        CriteriaQuery<Long> query = cb.createQuery(Long.class);
+        Root<Cliente> root = query.from(Cliente.class);
+        List<Predicate> predicados = ClienteConsulta.predicados(cb, root, filtro);
+
+        // A mesma montagem de predicados da listagem mantém count e página coerentes.
+        query.select(cb.count(root));
+        if (!predicados.isEmpty()) {
+            query.where(predicados.toArray(new Predicate[0]));
+        }
+
+        return em.createQuery(query).getSingleResult();
+    }
+
+    /**
      * Conta todos os clientes.
      *
      * @return total de clientes
      */
     public long contarTodos() {
-        return em.createQuery("select count(c) from Cliente c", Long.class).getSingleResult();
+        return contar(FiltroCliente.vazio());
     }
 
     /**

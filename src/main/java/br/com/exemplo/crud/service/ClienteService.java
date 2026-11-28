@@ -165,6 +165,16 @@ public class ClienteService {
     }
 
     /**
+     * Conta clientes com os filtros informados.
+     *
+     * @param filtro filtros de coluna
+     * @return total de clientes
+     */
+    public long contar(FiltroCliente filtro) {
+        return clienteRepository.contar(filtro);
+    }
+
+    /**
      * Conta clientes para o dashboard.
      *
      * @return total de clientes

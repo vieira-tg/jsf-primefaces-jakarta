@@ -10,6 +10,7 @@ import br.com.exemplo.crud.util.CpfCnpjUtils;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
 
 import org.eclipse.microprofile.config.inject.ConfigProperty;
@@ -39,7 +40,7 @@ public class DevSeedService {
             "SP", "SP", "RJ", "MG", "PR", "RS", "BA", "PE", "CE", "DF"
     };
 
-    @Inject
+    @PersistenceContext(unitName = "appPU")
     private EntityManager em;
 
     @Inject

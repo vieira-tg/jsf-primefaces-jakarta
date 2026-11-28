@@ -41,4 +41,17 @@
         </cookie-config>
         <tracking-mode>COOKIE</tracking-mode>
     </session-config>
+
+    <error-page>
+        <error-code>404</error-code>
+        <location>/erro/naoEncontrado.xhtml</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/erro/erro.xhtml</location>
+    </error-page>
+    <error-page>
+        <exception-type>java.lang.Throwable</exception-type>
+        <location>/erro/erro.xhtml</location>
+    </error-page>
 </web-app>

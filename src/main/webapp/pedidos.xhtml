@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="primefaces">
+
+<ui:composition template="/WEB-INF/templates/layout.xhtml">
+    <ui:define name="title">#{msg['pedido.titulo']} · #{msg['app.titulo']}</ui:define>
+
+    <ui:define name="content">
+        <div class="page-head">
+            <div>
+                <p class="eyebrow">Consulta · Lazy DataTable</p>
+                <h1>#{msg['pedido.titulo']}</h1>
+                <p class="page-description">#{msg['pedido.descricao']}</p>
+            </div>
+        </div>
+
+        <p:panel styleClass="info-panel compact">
+            <strong>#{msg['pedido.joinTitulo']}</strong>
+            <span>#{msg['pedido.joinTexto']}</span>
+            <small>#{msg['pedido.consultaSomente']}</small>
+        </p:panel>
+
+        <h:form id="formPedidos">
+            <p:dataTable id="tblPedidos"
+                         widgetVar="tblPedidos"
+                         var="pedido"
+                         value="#{pedidoBean.pedidos}"
+                         lazy="true"
+                         paginator="true"
+                         rows="15"
+                         rowsPerPageTemplate="15,30,50"
+                         sortMode="multiple"
+                         filterDelay="500"
+                         emptyMessage="#{msg['pedido.nenhum']}"
+                         currentPageReportTemplate="#{msg['tabela.pagina']}"
+                         paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                         styleClass="tabela">
+
+                <p:column headerText="#{msg['pedido.numero']}"
+                          sortBy="#{pedido.numero}"
+                          filterBy="#{pedido.numero}"
+                          filterMatchMode="contains"
+                          filterPlaceholder="#{msg['filtro.dica']}"
+                          style="min-width: 10rem">
+                    <h:outputText value="#{pedido.numero}"/>
+                </p:column>
+
+                <p:column headerText="#{msg['pedido.cliente']}"
+                          sortBy="#{pedido.clienteNome}"
+                          filterBy="#{pedido.clienteNome}"
+                          filterMatchMode="contains"
+                          filterPlaceholder="#{msg['filtro.dica']}"
+                          style="min-width: 16rem">
+                    <h:outputText value="#{pedido.clienteNome}"/>
+                </p:column>
+
+                <p:column headerText="#{msg['pedido.data']}"
+                          sortBy="#{pedido.dataPedido}"
+                          style="min-width: 8rem">
+                    <h:outputText value="#{pedido.dataPedidoFormatada}"/>
+                </p:column>
+
+                <p:column headerText="#{msg['pedido.valor']}"
+                          sortBy="#{pedido.valorTotal}"
+                          style="min-width: 9rem">
+                    <h:outputText value="#{pedido.valorTotalFormatado}"/>
+                </p:column>
+
+                <p:column headerText="#{msg['pedido.status']}"
+                          sortBy="#{pedido.status}"
+                          filterBy="#{pedido.status}"
+                          filterMatchMode="equals"
+                          style="min-width: 10rem">
+                    <f:facet name="filter">
+                        <p:selectOneMenu value="#{pedidoBean.filtroStatus}"
+                                         styleClass="filtro-coluna"
+                                         onchange="PF('tblPedidos').filter()">
+                            <f:selectItem itemLabel="#{msg['filtro.todos']}" itemValue="#{null}" noSelectionOption="true"/>
+                            <f:selectItems value="#{pedidoBean.status}"
+                                           var="status"
+                                           itemLabel="#{msg[status.chaveMensagem]}"
+                                           itemValue="#{status}"/>
+                        </p:selectOneMenu>
+                    </f:facet>
+                    <span class="status status-#{pedido.statusCss}">
+                        #{msg[pedido.statusChave]}
+                    </span>
+                </p:column>
+            </p:dataTable>
+        </h:form>
+    </ui:define>
+</ui:composition>
+</html>

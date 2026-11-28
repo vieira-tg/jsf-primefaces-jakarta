@@ -53,6 +53,16 @@ public class PedidoService {
     }
 
     /**
+     * Conta pedidos com os filtros informados.
+     *
+     * @param filtro filtros de coluna
+     * @return total de pedidos
+     */
+    public long contar(FiltroPedido filtro) {
+        return pedidoRepository.contar(filtro);
+    }
+
+    /**
      * Conta pedidos para o dashboard.
      *
      * @return total de pedidos

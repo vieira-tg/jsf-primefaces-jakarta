@@ -130,12 +130,34 @@ public class PedidoRepository {
     }
 
     /**
+     * Conta pedidos com os filtros informados, sem carregar a lista.
+     *
+     * @param filtro filtros de coluna
+     * @return total de pedidos que atendem aos filtros
+     */
+    public long contar(FiltroPedido filtro) {
+        CriteriaBuilder cb = em.getCriteriaBuilder();
+        CriteriaQuery<Long> query = cb.createQuery(Long.class);
+        Root<Pedido> root = query.from(Pedido.class);
+        Join<Pedido, Cliente> cliente = PedidoConsulta.joinCliente(root);
+        List<Predicate> predicados = PedidoConsulta.predicados(cb, root, cliente, filtro);
+
+        // O join é necessário porque o filtro pode usar cliente.nome.
+        query.select(cb.count(root));
+        if (!predicados.isEmpty()) {
+            query.where(predicados.toArray(new Predicate[0]));
+        }
+
+        return em.createQuery(query).getSingleResult();
+    }
+
+    /**
      * Conta todos os pedidos.
      *
      * @return total de pedidos
      */
     public long contarTodos() {
-        return em.createQuery("select count(p) from Pedido p", Long.class).getSingleResult();
+        return contar(FiltroPedido.vazio());
     }
 
     /**
