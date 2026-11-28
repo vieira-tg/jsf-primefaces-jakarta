@@ -2,13 +2,13 @@
 
 ## Etapa atual
 
-**Etapa 1 — documentação de base e regras.** Concluída.
+**Etapa 2 — build Maven e estrutura Jakarta EE 10.** Concluída; build vazio passou.
 
 ## Checklist de etapas
 
 - [x] **Etapa 1 — Passo Zero:** criar `AI_RULES.md`, `ARCHITECTURE.md`, `CONTEXT.md` e
   `CURRENT_TASK.md`; definir stack, versões verificadas e decisões.
-- [ ] **Etapa 2 — build:** Maven WAR, wrapper, `pom.xml`, dependências fixadas,
+- [x] **Etapa 2 — build:** Maven WAR, wrapper, `pom.xml`, dependências fixadas,
   `persistence.xml`, `beans.xml`, `web.xml`, `faces-config.xml`; build vazio.
 - [ ] **Etapa 3 — domínio:** entidades, enums, `Documento`, DTOs, formulário,
   Bean Validation, utilitários CPF/CNPJ, consultas e testes unitários.
