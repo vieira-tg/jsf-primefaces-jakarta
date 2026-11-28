@@ -2,7 +2,7 @@
 
 ## Etapa atual
 
-**Etapa 2 — build Maven e estrutura Jakarta EE 10.** Concluída; build vazio passou.
+**Etapa 5 — camada web (lazy models, beans e páginas).** Em andamento.
 
 ## Checklist de etapas
 
@@ -10,10 +10,11 @@
   `CURRENT_TASK.md`; definir stack, versões verificadas e decisões.
 - [x] **Etapa 2 — build:** Maven WAR, wrapper, `pom.xml`, dependências fixadas,
   `persistence.xml`, `beans.xml`, `web.xml`, `faces-config.xml`; build vazio.
-- [ ] **Etapa 3 — domínio:** entidades, enums, `Documento`, DTOs, formulário,
-  Bean Validation, utilitários CPF/CNPJ, consultas e testes unitários.
-- [ ] **Etapa 4 — persistência:** repositórios, serviços, Flyway, seed dev; testes
-  Testcontainers de filtro/ordenação/paginação/count.
+- [x] **Etapa 3 — domínio:** entidades, enums, `Documento`, DTOs, formulário,
+  Bean Validation, utilitários CPF/CNPJ, consultas e testes unitários. `mvn test` verde
+  (7 testes).
+- [x] **Etapa 4 — persistência:** repositórios, serviços, Flyway, seed dev; testes
+  Testcontainers de filtro/ordenação/paginação/count. `mvn test` verde (30 testes).
 - [ ] **Etapa 5 — web:** lazy models, beans `@ViewScoped`, converters/validators,
   páginas `clientes.xhtml` e `pedidos.xhtml`, diálogo, confirmação, AJAX.
 - [ ] **Etapa 6 — acabamento:** layout responsivo, i18n, dashboard, páginas de erro,

@@ -93,6 +93,13 @@
             <version>${hibernate.version}</version>
             <scope>test</scope>
         </dependency>
+        <!-- Hibernate 6 inicializa o formatador JSON-B; o provider é necessário no teste. -->
+        <dependency>
+            <groupId>org.eclipse.yasson</groupId>
+            <artifactId>yasson</artifactId>
+            <version>3.0.5</version>
+            <scope>test</scope>
+        </dependency>
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
