@@ -1,0 +1,27 @@
+# syntax=docker/dockerfile:1
+
+# Imagem enxuta usada apenas pelo teste de fumaça.
+# O WAR já foi empacotado pelo Maven antes da fase de integração.
+FROM quay.io/wildfly/wildfly:36.0.1.Final-jdk21
+
+ARG POSTGRESQL_JDBC_VERSION=42.7.15
+
+USER root
+
+RUN mkdir -p /opt/jboss/wildfly/modules/org/postgresql/main \
+    && curl -fsSL -o /opt/jboss/wildfly/modules/org/postgresql/main/postgresql.jar \
+       "https://repo1.maven.org/maven2/org/postgresql/postgresql/${POSTGRESQL_JDBC_VERSION}/postgresql-${POSTGRESQL_JDBC_VERSION}.jar"
+
+COPY postgresql-module.xml /opt/jboss/wildfly/modules/org/postgresql/main/module.xml
+COPY app.war /opt/jboss/wildfly/standalone/deployments/ROOT.war
+COPY entrypoint.sh /opt/jboss/entrypoint.sh
+
+RUN chmod +x /opt/jboss/entrypoint.sh \
+    && chown -R jboss:jboss /opt/jboss/wildfly/modules/org/postgresql \
+       /opt/jboss/wildfly/standalone/deployments /opt/jboss/entrypoint.sh
+
+USER jboss
+
+EXPOSE 8080
+
+ENTRYPOINT ["/opt/jboss/entrypoint.sh"]

@@ -90,7 +90,6 @@ public abstract class PostgresTestSupport {
             propriedades.put("jakarta.persistence.jdbc.url", postgres.getJdbcUrl());
             propriedades.put("jakarta.persistence.jdbc.user", postgres.getUsername());
             propriedades.put("jakarta.persistence.jdbc.password", postgres.getPassword());
-            propriedades.put("hibernate.dialect", "org.hibernate.dialect.PostgreSQLDialect");
             propriedades.put("hibernate.hbm2ddl.auto", "validate");
             propriedades.put("hibernate.generate_statistics", "true");
             propriedades.put("hibernate.jdbc.time_zone", "UTC");
