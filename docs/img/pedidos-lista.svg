@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-label="Placeholder da listagem de pedidos">
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef4ff"/>
+      <stop offset="1" stop-color="#f8fafc"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" fill="url(#fundo)"/>
+  <rect x="40" y="32" width="1120" height="64" rx="12" fill="#ffffff" stroke="#dfe5ef"/>
+  <rect x="64" y="52" width="44" height="24" rx="6" fill="#1f5fbf"/>
+  <text x="124" y="68" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#172033">CRUD Demo — Clientes e Pedidos</text>
+  <text x="64" y="148" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#1f5fbf">CONSULTA · LAZY DATATABLE</text>
+  <text x="64" y="190" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#172033">Pedidos</text>
+  <rect x="64" y="220" width="1072" height="452" rx="12" fill="#ffffff" stroke="#dfe5ef"/>
+  <text x="600" y="410" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#5a677d">Placeholder da captura</text>
+  <text x="600" y="448" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#5a677d">Substitua por docs/img/pedidos-lista.png depois de rodar a aplicação.</text>
+  <text x="600" y="480" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#8a97ab">Mostre o JOIN projetado, status e paginação.</text>
+</svg>

@@ -88,7 +88,7 @@ Demonstrar como escrever JSF/Jakarta Faces moderno em Jakarta EE 10:
 | Jakarta Persistence | 3.1 | Fornecido pelo WildFly 36. |
 | Bean Validation | 3.0 | Fornecido pelo WildFly 36. |
 | PrimeFaces | 16.0.3 | Baseline Jakarta Faces 4.0; artefato sem classifier. |
-| Hibernate ORM | 6.6.x (servidor) | WildFly 36 traz Hibernate 6; testes usam 6.6.59.Final. |
+| Hibernate ORM | 6.6.7.Final (WildFly 36); 6.6.59.Final nos testes | Provider JPA |
 | WildFly | 36.0.1.Final | EE 10 certificado em Java 17/21; imagem `-jdk21`. |
 | PostgreSQL | 18.7 | Imagem `postgres:18.7-alpine`. |
 | Flyway | 13.13.0 | `flyway-core` + `flyway-database-postgresql`. |

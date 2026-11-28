@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-label="Placeholder do dashboard">
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef4ff"/>
+      <stop offset="1" stop-color="#f8fafc"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" fill="url(#fundo)"/>
+  <rect x="40" y="32" width="1120" height="64" rx="12" fill="#ffffff" stroke="#dfe5ef"/>
+  <rect x="64" y="52" width="44" height="24" rx="6" fill="#1f5fbf"/>
+  <text x="124" y="68" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#172033">CRUD Demo — Clientes e Pedidos</text>
+  <text x="80" y="190" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#1f5fbf">JAKARTA EE 10 · JAVA 21</text>
+  <text x="80" y="238" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#172033">Clientes e pedidos, sem JSF legado</text>
+  <rect x="80" y="300" width="420" height="170" rx="14" fill="#ffffff" stroke="#dfe5ef"/>
+  <rect x="540" y="300" width="420" height="170" rx="14" fill="#ffffff" stroke="#dfe5ef"/>
+  <text x="600" y="560" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#5a677d">Placeholder do dashboard</text>
+  <text x="600" y="598" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#5a677d">Substitua por docs/img/dashboard.png.</text>
+</svg>

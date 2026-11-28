@@ -171,7 +171,7 @@ Não há `@RequestScoped` em tela nem `@SessionScoped`. O README explica os erro
 - Template `WEB-INF/templates/layout.xhtml` com `ui:composition`, cabeçalho, navegação,
   conteúdo e rodapé.
 - CSS próprio em `resources/css/app.css`, com grid responsivo e breakpoints simples.
-- PrimeFaces usa o tema padrão `saga`; não há dependência de tema externo.
+- PrimeFaces usa o tema `saga-blue`; não há dependência de tema externo.
 
 ## 9. Build, execução e CI
 

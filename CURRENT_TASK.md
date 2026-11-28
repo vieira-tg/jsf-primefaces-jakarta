@@ -2,62 +2,70 @@
 
 ## Etapa atual
 
-**Etapa 5 — camada web (lazy models, beans e páginas).** Em andamento.
+**Código, testes automatizados, infraestrutura e documentação concluídos.**
+A validação final com Docker (`docker compose up` após o último ajuste de UI e
+`./mvnw verify` com o teste de fumaça) ficou pendente porque o Docker Desktop desta
+máquina apresentou erros 500/503 do engine. O usuário informou que fará essa validação
+manualmente.
 
 ## Checklist de etapas
 
-- [x] **Etapa 1 — Passo Zero:** criar `AI_RULES.md`, `ARCHITECTURE.md`, `CONTEXT.md` e
-  `CURRENT_TASK.md`; definir stack, versões verificadas e decisões.
-- [x] **Etapa 2 — build:** Maven WAR, wrapper, `pom.xml`, dependências fixadas,
-  `persistence.xml`, `beans.xml`, `web.xml`, `faces-config.xml`; build vazio.
-- [x] **Etapa 3 — domínio:** entidades, enums, `Documento`, DTOs, formulário,
-  Bean Validation, utilitários CPF/CNPJ, consultas e testes unitários. `mvn test` verde
-  (7 testes).
+- [x] **Etapa 1 — Passo Zero:** `AI_RULES.md`, `ARCHITECTURE.md`, `CONTEXT.md` e
+  `CURRENT_TASK.md`; stack, versões verificadas e decisões.
+- [x] **Etapa 2 — build:** Maven WAR, wrapper 3.3.4 / Maven 3.9.16, dependências
+  fixadas, `persistence.xml`, `beans.xml`, `web.xml`, `faces-config.xml`.
+- [x] **Etapa 3 — domínio:** entidades, enums, `Documento`, DTOs, formulário, Bean
+  Validation, utilitários CPF/CNPJ, consultas e testes unitários.
 - [x] **Etapa 4 — persistência:** repositórios, serviços, Flyway, seed dev; testes
-  Testcontainers de filtro/ordenação/paginação/count. `mvn test` verde (30 testes).
-- [ ] **Etapa 5 — web:** lazy models, beans `@ViewScoped`, converters/validators,
-  páginas `clientes.xhtml` e `pedidos.xhtml`, diálogo, confirmação, AJAX.
-- [ ] **Etapa 6 — acabamento:** layout responsivo, i18n, dashboard, páginas de erro,
-  `ExceptionHandler`/`ViewExpiredException`.
-- [ ] **Etapa 7 — testes finais:** serviço com Testcontainers e fumaça com WildFly.
-- [ ] **Etapa 8 — infra:** Dockerfile multi-stage, `docker-compose.yml`, `.env.example`,
-  GitHub Actions.
-- [ ] **Etapa 9 — documentação final:** README completo, Mermaid, quadro de escopos,
-  "Lazy DataTable na prática", placeholders em `docs/img`, LICENSE, `.gitignore`.
-- [ ] **Etapa 10 — validação:** `docker compose up`, teste manual da UI, `./mvnw verify`,
-  CI verde, push.
+  Testcontainers de filtro, ordenação, paginação e count. `mvn test` verde.
+- [x] **Etapa 5 — web:** lazy models, beans `@ViewScoped`, converter/validator,
+  `clientes.xhtml`, `pedidos.xhtml`, diálogo, confirmação e AJAX. CRUD validado no
+  navegador (criar, filtrar, editar, excluir com confirmação).
+- [x] **Etapa 6 — acabamento:** layout responsivo, i18n, dashboard, páginas de erro,
+  `ExceptionHandler` e `ViewExpiredException`.
+- [x] **Etapa 7 — testes:** 37 testes de unidade/Testcontainers verdes; teste de fumaça
+  com WildFly + WAR + PostgreSQL implementado, pendente de execução local por
+  instabilidade do Docker Desktop (deve rodar no CI ou manualmente).
+- [x] **Etapa 8 — infra:** Dockerfile multi-stage, `docker-compose.yml`,
+  `.env.example`, `.dockerignore` e GitHub Actions.
+- [x] **Etapa 9 — documentação:** README completo, Mermaid, quadro de escopos,
+  "Lazy DataTable na prática", armadilhas, placeholders em `docs/img`, LICENSE MIT.
+- [ ] **Etapa 10 — validação final:** repetir `docker compose up --build` após o ajuste
+  final de colunas, rodar `./mvnw verify` em Docker saudável e confirmar CI verde.
 
 ## Decisões já tomadas
 
 - **Servidor:** WildFly 36.0.1.Final (EE 10, Java 21), imagem `-jdk21`, por trazer
   Hibernate ORM 6 nativo e ser a última linha standard EE 10.
 - **PrimeFaces:** 16.0.3, artefato `org.primefaces:primefaces` **sem classifier**
-  (a linha 16 removeu `javax` e tem baseline Jakarta Faces 4.0).
+  (a linha 16 removeu `javax` e tem baseline Jakarta Faces 4.0). Tema `saga-blue`.
 - **Java:** 21.
 - **Banco:** PostgreSQL 18.7, imagem `postgres:18.7-alpine`.
 - **Migração:** Flyway 13.13.0 + `flyway-database-postgresql`.
-- **Testes:** JUnit 5.14.5, Testcontainers 1.21.4, Hibernate 6.6.59.Final (test scope).
-- **Listagens:** clientes (CRUD completo) e pedidos (consulta) ambas lazy e projetadas.
-- **Seed:** Java, `APP_SEED_ENABLED`, ~5.000 clientes + pedidos determinísticos.
+- **Testes:** JUnit 5.14.5, Testcontainers 1.21.4, Hibernate 6.6.59.Final (test scope),
+  Yasson 3.0.5 (formatador JSON-B do Hibernate em teste).
+- **Listagens:** clientes (CRUD completo) e pedidos (consulta), ambas lazy e projetadas.
+- **Seed:** Java, `APP_SEED_ENABLED`, 5.000 clientes e 7.500 pedidos determinísticos.
 - **Domínio:** fictício; nomes/e-mails/documentos sintéticos.
 
-## Próximos passos imediatos
+## O que ficou pendente (validação manual)
 
-1. Criar `.mvn/wrapper`, `mvnw`, `mvnw.cmd`, `.gitattributes`, `.editorconfig`.
-2. Criar `pom.xml` com versões verificadas e plugins.
-3. Criar esqueletos de configuração (`persistence.xml`, `beans.xml`, `web.xml`,
-   `faces-config.xml`) e validar `./mvnw -q -DskipTests package`.
-4. Commit `chore: configura build Maven e estrutura Jakarta EE 10`.
+1. `docker compose up --build` após o ajuste final de colunas do `p:dataTable` de
+   clientes (a versão anterior subiu, criou o seed e foi testada no navegador).
+2. `./mvnw verify` completo em Docker saudável. Os 37 testes JUnit/Testcontainers já
+   passaram; falta o `SmokeIT` (WildFly + WAR + PostgreSQL) concluir.
+3. Primeiro push para o GitHub e confirmação do badge verde do workflow `ci.yml`.
+4. Opcional: substituir os placeholders SVG de `docs/img` por capturas PNG reais.
 
 ## Comandos de validação
 
 ```bash
 # Windows
-.\mvnw.cmd -q -DskipTests package
+.\mvnw.cmd -DskipTests package
 .\mvnw.cmd verify
 
 # Linux/macOS
-./mvnw -q -DskipTests package
+./mvnw -DskipTests package
 ./mvnw verify
 
 # Docker (após configurar .env)
@@ -66,9 +74,10 @@ docker compose up --build
 
 ## Riscos e atenções
 
-- Testcontainers e o teste de fumaça exigem Docker rodando.
+- O Docker Desktop local apresentou instabilidade de engine (500/503) sob carga; o CI
+  com Docker do GitHub é o ambiente recomendado para o teste de fumaça.
 - O pull da imagem do WildFly é grande (~700 MB); o primeiro `verify` pode demorar.
 - A configuração do datasource no container é feita por CLI offline no entrypoint.
-- A máscara dinâmica de CPF/CNPJ e o converter precisam ser validados na UI.
-- O filtro customizado com `p:selectOneMenu` deve enviar o valor via `PF('tbl').filter()`.
+- A máscara dinâmica de CPF/CNPJ, o converter e o filtro customizado com
+  `p:selectOneMenu` foram validados no navegador contra o PostgreSQL real.
 - Não usar `@SessionScoped`/`@RequestScoped` em beans de tela.
